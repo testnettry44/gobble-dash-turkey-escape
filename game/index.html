@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gobble Dash — Turkey's Great Escape</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="540" aria-label="Gobble Dash: a turkey runs from the farmer, jumping fences and dodging ovens and carving knives to reach the woods"></canvas>
+  <div id="hud" style="display:none">
+    <span id="hud-score">Score 0</span>
+    <span id="hud-dist">0 m</span>
+    <span id="hud-lives">❤❤❤</span>
+    <span id="hud-stage">Farmyard</span>
+    <span id="hud-gap"><span id="hud-gaplabel">Farmer: far behind</span><span id="hud-gaptrack"><span id="hud-gapfill"></span></span></span>
+    <span id="hud-speed">0 km/h</span>
+    <button id="hud-mute" type="button" title="Mute (M)">🔊</button>
+  </div>
+  <p id="hint">SPACE jump (double jump in air) • ↓ / S slide &amp; hide in haystacks • P pause • M mute • R restart</p>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
