@@ -17,6 +17,9 @@ export function ellipse(ctx, x, y, rx, ry) {
 }
 
 export function drawSky(ctx, stage, t) {
+  // The kitchen is indoors: warm wall + ceiling beams + hanging lamps,
+  // never sky, sun or clouds (those belong to the outdoor stages).
+  if (stage.id === 'kitchen') { drawKitchenInterior(ctx, stage, t); return; }
   const g = ctx.createLinearGradient(0, 0, 0, GROUND);
   g.addColorStop(0, stage.skyTop); g.addColorStop(0.55, stage.skyMid); g.addColorStop(1, stage.skyBot);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, GROUND + 2);
@@ -32,6 +35,45 @@ export function drawSky(ctx, stage, t) {
     const cy = 52 + i * 34;
     ellipse(ctx, cx, cy, 46, 15); ellipse(ctx, cx + 30, cy + 5, 34, 12); ellipse(ctx, cx - 32, cy + 6, 30, 11);
   }
+}
+
+// Indoor kitchen backdrop: same purple-dusk palette as the stage, but a wall
+// and ceiling instead of sky. Drawn by drawSky for the kitchen stage only;
+// the hanging pots + jar shelf come from drawKitchenDecor on top of this.
+export function drawKitchenInterior(ctx, stage, t) {
+  // warm plaster wall in the stage's dusk palette
+  const g = ctx.createLinearGradient(0, 0, 0, GROUND);
+  g.addColorStop(0, stage.skyTop); g.addColorStop(0.55, stage.skyMid); g.addColorStop(1, stage.skyBot);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, GROUND + 2);
+  // faint vertical plank seams on the wall
+  ctx.fillStyle = 'rgba(0,0,0,0.10)';
+  for (let x = 60; x < W; x += 120) ctx.fillRect(x, 64, 2, GROUND - 64);
+  // wooden ceiling band across the top
+  ctx.fillStyle = '#2e1c12'; ctx.fillRect(0, 0, W, 58);
+  ctx.fillStyle = '#6b4423'; ctx.fillRect(0, 48, W, 10);
+  ctx.fillStyle = '#3a2418'; ctx.fillRect(0, 56, W, 3);
+  for (const bx of [40, 230, 420, 610, 800]) {
+    ctx.fillStyle = '#5f3827'; ctx.fillRect(bx, 0, 30, 58);
+    ctx.fillStyle = '#4a2e1e'; ctx.fillRect(bx + 24, 0, 6, 58);
+  }
+  // hanging lamps with a warm glow (between the hanging pots)
+  for (let i = 0; i < 3; i++) {
+    const lx = [200, 430, 900][i] + Math.sin(t * 0.8 + i * 2.1) * 2;
+    ctx.strokeStyle = '#2c1e1a'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(lx, 58); ctx.lineTo(lx, 104); ctx.stroke();
+    const glow = ctx.createRadialGradient(lx, 132, 4, lx, 132, 62);
+    glow.addColorStop(0, 'rgba(255,217,138,0.32)'); glow.addColorStop(1, 'rgba(255,217,138,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(lx, 132, 62, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#7a5a3a';
+    ctx.beginPath(); ctx.moveTo(lx - 20, 104); ctx.lineTo(lx + 20, 104); ctx.lineTo(lx + 12, 124); ctx.lineTo(lx - 12, 124); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffe9a8';
+    ctx.beginPath(); ctx.arc(lx, 128, 7, 0, Math.PI * 2); ctx.fill();
+  }
+  // wainscot band along the bottom of the wall, just above the floor
+  ctx.fillStyle = '#4a2c22'; ctx.fillRect(0, 400, W, GROUND - 400);
+  ctx.fillStyle = '#6b4423'; ctx.fillRect(0, 400, W, 4);
+  ctx.fillStyle = 'rgba(255,235,200,0.15)'; ctx.fillRect(0, 404, W, 2);
 }
 
 export function drawGround(ctx, stage, scrollX) {

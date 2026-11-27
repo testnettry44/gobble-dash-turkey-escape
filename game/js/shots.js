@@ -40,7 +40,7 @@ export function applyShot(G, name, seed) {
     G.distance = 214; G.score = 640; G.lives = 3; G.speed = 330;
     G.stage = stageFor(214);
     G.turkey.y = 452; G.turkey.vy = 0; G.turkey.runPhase = 2.1;
-    G.farmer.gap = 150;
+    G.farmer.gap = 80; // farmer well inside the frame, right on the turkey's tail
     fieldFor(G, seed, 'farmyard', 5);
     return;
   }
@@ -48,7 +48,8 @@ export function applyShot(G, name, seed) {
     G.screen = 'play';
     G.distance = 940; G.score = 2310; G.lives = 2; G.speed = 470;
     G.stage = stageFor(940);
-    G.turkey.y = 452 - 90; G.turkey.vy = -200; G.turkey.jumps = 1; G.turkey.runPhase = 4.4;
+    G.turkey.y = 452 - 130; G.turkey.vy = -200; G.turkey.jumps = 1; G.turkey.runPhase = 4.4;
+    // high leap: the turkey's tail clears the farmer's "COME BACK!" bubble
     G.farmer.gap = 62; // farmer right on the turkey's tail
     fieldFor(G, seed, 'kitchen', 5);
     // a knife mid-fall, telegraphed
